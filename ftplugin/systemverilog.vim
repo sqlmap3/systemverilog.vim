@@ -81,13 +81,6 @@ if exists("loaded_matchit")
     \ '`uvm_component\%(_param\)\=_utils_begin\>:`uvm_component_utils_end\>'
 endif
 
-" Quickfix integration with sv-lsp: :SVCheck runs `sv-lsp check` on the
-" current file (no arguments) or with the given check arguments (e.g.
-" :SVCheck -f run.f) and fills the quickfix list, one item per diagnostic.
-" Binary: g:sv_lsp_path (default 'sv-lsp'). See autoload/svcheck.vim.
-command! -buffer -nargs=* -complete=file SVCheck call svcheck#Run(<q-args>)
-let b:undo_ftplugin .= "|delcommand SVCheck"
-
 " Optional code folding (vhda/verilog_systemverilog.vim style).
 " Enable in your vimrc BEFORE opening an SV file:
 "   let g:systemverilog_syntax_fold = 'default'   " or 'all' / ['block', ...]
